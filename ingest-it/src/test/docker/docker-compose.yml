@@ -20,7 +20,7 @@ services:
     volumes:
     - "ingest:/merritt-filesys/ingest"
     - "queue:/merritt-filesys/ingest/queue"
-    - "${MDIR}/ingest-it/target/mrt-ingest-it-3.0-SNAPSHOT.war:/usr/local/tomcat/webapps/mrtingest.war"
+    - "${MDIR}/ingest-it/target/mrt-ingest-it-4.0-SNAPSHOT.war:/usr/local/tomcat/webapps/mrtingest.war"
     ports:
     - published: 8080
       target: 8080
