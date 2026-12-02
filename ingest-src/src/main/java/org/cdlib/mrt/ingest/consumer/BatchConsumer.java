@@ -344,9 +344,9 @@ class BatchConsumerDaemon implements Runnable
                 // Let's check to see if we are on hold
                 if (onHold()) {
 		    // Add heartbeat to Tomcat log
-                    System.out.print(MESSAGE + "detected 'on hold' condition");
+                    System.out.print(MESSAGE + "detected 'on hold' condition.  Processing halted.");
 
-                    log4j.info(MESSAGE + "detected 'on hold' condition");
+                    log4j.info(MESSAGE + "detected 'on hold' condition. Processing halted.");
 		    // Go into a polling state until HOLD is released
                     continue;
                 }
