@@ -233,7 +233,7 @@ public class HandlerEstimate extends Handler<JobState>
 
 			    // If URL, then it is a retrieval error
                             if (s.contains("://")) {
-            			return new HandlerResult(false, "ERROR: " + NAME + ": Manifest error (URL retrieval error: " + s, 0);
+            			return new HandlerResult(false, "ERROR: " + NAME + ": Manifest error (URL retrieval error: " + hideCreds(s), 0);
                             }
 
 			    // Convert string to long
@@ -277,6 +277,15 @@ public class HandlerEstimate extends Handler<JobState>
     }
 
 
+    // Hide credentials in URL
+    protected String hideCreds(String url) {
+        String uclean;
+        try {
+	    URL u = new URL(url);
+            uclean = u.getProtocol() + "://" + u.getHost() + u.getPort() + u.getFile();
+        } catch (Exception e) { return url; }
+        return uclean;
+    }
 
     // Calculate size of data in producer directory
     protected long calulateDirSize(File dir) {
