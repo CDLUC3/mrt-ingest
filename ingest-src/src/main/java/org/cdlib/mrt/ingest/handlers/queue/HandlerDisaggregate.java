@@ -320,13 +320,23 @@ public class HandlerDisaggregate extends Handler<BatchState>
 
     	    return createJob(tempFile, queueDir);
 	} catch (Exception e) {
-    	    String msg = "[error] " + MESSAGE + "Could not retrieve url: " + fileURL.toString();
+    	    String msg = "[error] " + MESSAGE + "Could not retrieve url: " + hideCreds(fileURL.toString());
     	    log4j.error(msg);
 	    throw new TException.REQUESTED_ITEM_NOT_FOUND(msg);
 	} finally {
             try {
             } catch (Exception e) { }
 	}
+    }
+
+    // Hide credentials in URL
+    protected String hideCreds(String url) {
+        String uclean;
+        try {
+            URL u = new URL(url);
+            uclean = u.getProtocol() + "://" + u.getHost() + u.getPort() + u.getFile();
+        } catch (Exception e) { return url; }
+        return uclean;
     }
 
     /**
